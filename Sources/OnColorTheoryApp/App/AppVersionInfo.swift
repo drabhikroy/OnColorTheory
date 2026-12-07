@@ -7,8 +7,8 @@ import Foundation
 /// because a license notice that lives in one view is a license notice that
 /// gets missed when a second view needs one.
 enum AppVersionInfo {
-    static let fallbackShortVersion = "1.0.0"
-    static let fallbackBuild = "1"
+    static let fallbackShortVersion = "1.1.0"
+    static let fallbackBuild = "3"
 
     /// The author line. The PolyForm terms call this a Required Notice, and it
     /// has to travel with any copy of the software.

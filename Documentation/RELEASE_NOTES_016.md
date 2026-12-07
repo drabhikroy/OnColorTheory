@@ -12,7 +12,7 @@
 - Removed duplicate explanatory surfaces in Learn and Explore, the repeated representation in Home, and the duplicate Hex label on the Inspector swatch.
 - Added a native screen sampler to the Color Inspector for selecting a pixel inside On Color Theory, another app, or another display.
 - Normalized sampled pixels to sRGB and recorded the working color's Hex, RGB, and Alpha without changing the current workspace.
-- Rebuilt Inspector values as three explicit aligned columns for labels, definition buttons, and values, including 160% text-size adaptation.
+- Rebuilt Inspector values as three explicit columns, lined up, for labels, definition buttons, and values, including 160% text-size adaptation.
 - Added visible Display access to the global toolbar and an Appearance & color-vision options link inside the Inspector.
 - Renamed the Settings cue section to Color-vision accessibility and simplified its preview to the roles the app actually uses.
 

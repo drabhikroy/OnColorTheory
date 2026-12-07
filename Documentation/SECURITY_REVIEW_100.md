@@ -40,7 +40,7 @@ Severity: low. Fixed.
 
 **Address validation.** Embedded credentials, query strings, and fragments are all refused, and only `http` and `https` are accepted.
 
-**Network configuration.** The session is ephemeral with cookies and caching disabled and explicit timeouts. Transport security allows local networking only; arbitrary loads are not enabled. TLS failures are surfaced rather than bypassed, and no code anywhere overrides certificate evaluation.
+**Network configuration.** The session is ephemeral with cookies and caching disabled and explicit timeouts. Transport security allows local networking only; arbitrary loads are not allowed. TLS failures are surfaced rather than bypassed, and no code anywhere overrides certificate evaluation.
 
 **Untrusted input.** Model output is bounded before decoding, checked for exact `#RRGGBB` shape, parsed through the real parser, and length capped on every free text field. Model supplied text is rendered through the `String` overload of `Text`, which does not interpret Markdown, so a hostile server cannot inject formatting or links into the interface. Model names are validated against an explicit character set.
 
@@ -54,7 +54,7 @@ Severity: low. Fixed.
 
 These change signing or sandboxing behavior and need a launch test on the target machine, so they are recorded rather than made blind.
 
-**Enable the hardened runtime.** Signing with `--options runtime` is a prerequisite for notarization and blocks several injection routes. The app uses no JIT, no unsigned executable memory, and no interposing, so it should tolerate the flag, but that has to be confirmed by launching the signed build.
+**Turn on the hardened runtime.** Signing with `--options runtime` is a prerequisite for notarization and blocks several injection routes. The app uses no JIT, no unsigned executable memory, and no interposing, so it should tolerate the flag, but that has to be confirmed by launching the signed build.
 
 **Consider the App Sandbox.** The app needs outgoing network access and its own container. Sandboxing would confine the damage from any future defect. It requires an entitlements file and a launch test, and it interacts with the Ollama file checks in Help, which look at paths outside a container.
 

@@ -8,7 +8,7 @@ enum LocalOllamaAssets {
     }
 
     static func modelDirectoryURL(fileManager: FileManager = .default) -> URL? {
-        let url = modelDirectoryCandidate(homeDirectory: fileManager.homeDirectoryForCurrentUser)
+        let url = modelDirectoryCandidate(homeDirectory: userHomeDirectory)
         return fileManager.fileExists(atPath: url.path) ? url : nil
     }
 
@@ -31,10 +31,20 @@ enum LocalOllamaAssets {
         }
     }
 
+    /// The account's real home folder. Inside the App Sandbox,
+    /// homeDirectoryForCurrentUser points at the app's container, but Ollama
+    /// keeps its app and models under the real home.
+    static var userHomeDirectory: URL {
+        if let entry = getpwuid(getuid()), let directory = entry.pointee.pw_dir {
+            return URL(fileURLWithPath: String(cString: directory), isDirectory: true)
+        }
+        return FileManager.default.homeDirectoryForCurrentUser
+    }
+
     static var applicationCandidates: [URL] {
         [
             URL(fileURLWithPath: "/Applications/Ollama.app", isDirectory: true),
-            FileManager.default.homeDirectoryForCurrentUser
+            userHomeDirectory
                 .appendingPathComponent("Applications", isDirectory: true)
                 .appendingPathComponent("Ollama.app", isDirectory: true)
         ]

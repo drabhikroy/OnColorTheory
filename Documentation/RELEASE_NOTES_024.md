@@ -4,7 +4,7 @@ Build 024 makes Build feel like one continuous process. The five areas are now c
 
 Model Assist is visible throughout Build. Its compact status panel shows whether setup is needed or which model is ready, and it provides direct Recommend and Manage actions. Installed models can be deleted after confirmation through Ollama's documented API. A local Ollama app can be moved to the Trash from the setup assistant; its models and support files are deliberately left alone unless the person removes them separately.
 
-The Help start actions now use one aligned grid. Its walkthrough describes the current connected-stage workflow and keeps all navigation in the existing app window.
+The Help start actions now use one shared grid. Its walkthrough describes the current connected-stage workflow and keeps all navigation in the existing app window.
 
 The interface preview has a clearer editor-and-result structure, a small palette identity bar, role swatches, and a palette source picker. Model results retain plain-language reasons for every role and feed the same shared preview.
 

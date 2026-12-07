@@ -155,7 +155,7 @@ struct ColorInspectorView: View {
     }
 }
 
-/// The working color in every notation, aligned in one column so the values
+/// The working color in every notation, lined up in one column so the values
 /// can be read down rather than hunted for.
 private struct InspectorValueGrid: View {
     let color: SRGBColor

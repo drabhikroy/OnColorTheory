@@ -59,7 +59,7 @@ CIEDE2000 is reported as a relative modeled difference between two D50 CIELAB co
 
 The learning material treats WCAG contrast and CIEDE2000 as separate measures. A contrast ratio evaluates a specified foreground/background relationship for a named accessibility use; a color-difference value estimates relative separation in its stated model. The app does not infer one from the other.
 
-The surroundings lesson holds the center pixels at the same encoded sRGB value while nearby neutral fields change. It demonstrates that context can influence appearance without assigning a universal magnitude or treating a color coordinate as a complete prediction of an individual observer. CIECAM16 is cited as a viewing-condition-specific color-appearance model, not used as a claim that this simplified display predicts every contextual effect.
+The surroundings lesson holds the center pixels at the same encoded sRGB value while nearby neutral fields change. It demonstrates that context can change appearance without assigning a universal magnitude or treating a color coordinate as a complete prediction of an individual observer. CIECAM16 is cited as a viewing-condition-specific color-appearance model, not used as a claim that this simplified display predicts every contextual effect.
 
 The color-reliance check creates an equal-channel sRGB preview that preserves the pair's calculated relative luminances. This removes hue from a bounded visualization but is not a simulation of any color-vision deficiency. Whether color is the only cue remains a question about the complete design, its meaning, and its interaction states, so the app presents review prompts rather than an automatic pass or fail.
 
@@ -137,6 +137,7 @@ The implementation keeps three responsibilities separate:
 - [Evidence-based design decisions](Documentation/DESIGN_DECISIONS.md)
 - [General-audience design framework baseline and open release gates](Documentation/DESIGN_FRAMEWORK_AUDIT.md)
 - [Product audiences, contexts, misconceptions, and critical tasks](Documentation/PRODUCT_CONTEXT.md)
+- [Release notes for 1.1.0](Documentation/RELEASE_NOTES_110.md)
 - [Release notes for 1.0.0](Documentation/RELEASE_NOTES_100.md)
 - [1.0.0 validation record](Documentation/VALIDATION_100.md)
 - [Security review](Documentation/SECURITY_REVIEW_100.md)
@@ -164,7 +165,7 @@ The app icon is generated from geometry rather than stored as artwork. `Scripts/
 
 ## Releases
 
-Numbered archives use `On Color Theory-###-vMAJOR.MINOR.PATCH.zip`. The zero-padded build number is also stored in the app bundle, so Finder ordering and the app's internal identity stay aligned.
+Numbered archives use `On Color Theory-###-vMAJOR.MINOR.PATCH.zip`. The zero-padded build number is also stored in the app bundle, so Finder ordering and the app's internal identity stay in step.
 
 ## Credits and background
 

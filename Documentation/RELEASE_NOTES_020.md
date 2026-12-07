@@ -25,4 +25,4 @@
 
 ## Remaining release gates
 
-Build 020 is not an accessibility certification or external release candidate. Computer Use permission was unavailable during this build, so the exact native toolbar-item spacing and grouping still requires a live visual check even though the standalone and grouped item structures compile. Manual keyboard and VoiceOver completion, Help search and destination comprehension with intended users, real display-change restoration, screen-sampler behavior, representative Ollama testing, privacy review, Developer ID signing, and notarization also remain open.
+Build 020 is not an accessibility certification or external release candidate. The exact native toolbar-item spacing and grouping still requires a live visual check. Manual keyboard and VoiceOver completion, Help search and destination comprehension with intended users, real display-change restoration, screen-sampler behavior, representative Ollama testing, privacy review, Developer ID signing, and notarization also remain open.

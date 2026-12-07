@@ -23,9 +23,9 @@ Build 028 is a development preview. It has automated mathematical, structural, r
 
 Passing a rendering test proves that a view can be produced at the tested size and appearance. It does not prove that the view is understandable, operable with assistive technology, or comfortable to use.
 
-## Current alignment
+## Where the app already fits
 
-The application already aligns well with several governing principles:
+The application already fits well with several governing principles:
 
 - Technical depth is segmented rather than removed.
 - Plain-language meaning, visual examples, formal terms, equations, and sources are kept in distinct layers.
@@ -36,7 +36,7 @@ The application already aligns well with several governing principles:
 - Scientific calculations, versioned evidence, and optional model proposals have separate authority boundaries.
 - Native macOS navigation, controls, menus, independently resizable single-instance auxiliary windows, and accessibility APIs are preferred.
 - Primary sections, every Learn part, every Check analysis, and important focused views have light, dark, and enlarged-text rendering coverage.
-- Every primary section also renders in light and dark high-contrast appearances with Differentiate Without Color, Reduce Motion, and Reduce Transparency enabled together; selected staged controls add a checkmark under this profile.
+- Every primary section also renders in light and dark high-contrast appearances with Differentiate Without Color, Reduce Motion, and Reduce Transparency turned on together; selected staged controls add a checkmark under this profile.
 - Copy, save, removal, submitted-input errors, workspace changes, and persistence failures provide accessibility announcements in addition to visible state.
 - Invalid numeric and color input is explained rather than silently normalized.
 - The Color Tray preserves useful state between sessions and reports an unsuccessful write without discarding the current in-memory colors.
@@ -44,7 +44,7 @@ The application already aligns well with several governing principles:
 - Convert, Build, and Check no longer expose action, result, method, evidence, and export at the same visual level. Each uses a task-specific depth control, and every selected phase has focused rendering coverage.
 - Appearance and interface-cue preferences are stored in the native macOS Settings window; custom cue palettes do not alter analyzed swatches and explicitly avoid claiming color-vision simulation or conformance.
 - Display settings are linked from both the global toolbar and Color Inspector, so Follow Mac, Light, Dark, reading, and color-vision-aware cue choices do not depend on knowing the macOS Settings shortcut.
-- The Color Inspector can invoke the system screen sampler, normalize the selected pixel to sRGB, update the working color without changing workspaces, and present Hex, RGB, and Alpha in three explicit aligned columns.
+- The Color Inspector can invoke the system screen sampler, normalize the selected pixel to sRGB, update the working color without changing workspaces, and present Hex, RGB, and Alpha in three explicit columns that line up.
 - Switching to or from System accent keeps one stable Settings content hierarchy; Reading preview remains in Reading, and Settings, Inspector, Color Tray, and definition windows can grow horizontally or vertically.
 - Optional Ollama recommendations disclose local or external execution, validate a four-role schema, and route accepted colors through the same deterministic Palette Studio checks instead of accepting model-authored scientific results.
 - The Ollama request preview identifies the destination, purpose, current palette, exact brief, and excluded data before generation; requests and returned rationale are length-bounded and generation can be canceled.
@@ -121,7 +121,7 @@ The application already aligns well with several governing principles:
 ### Reliability and trust
 
 - Verify persistence and resumption after navigation, appearance changes, resizing, relaunch, interruption, and recoverable failure.
-- Define truthful progress, cancellation, local/remote disclosure, storage, and deletion before enabling an optional model provider.
+- Define truthful progress, cancellation, local/remote disclosure, storage, and deletion before turning on an optional model provider.
 - Establish performance budgets for interaction and any long-running work.
 
 ## Rule for future milestones

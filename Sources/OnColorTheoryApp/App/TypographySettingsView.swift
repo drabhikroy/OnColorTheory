@@ -125,8 +125,8 @@ private struct OllamaSettingsSection: View {
     var body: some View {
         Section("Model-assisted recommendations") {
             Toggle("Turn on Ollama suggestions", isOn: $controller.isEnabled)
-                .onChange(of: controller.isEnabled) { _, enabled in
-                    guard enabled else { return }
+                .onChange(of: controller.isEnabled) { _, isOn in
+                    guard isOn else { return }
                     Task { await controller.refresh() }
                 }
 

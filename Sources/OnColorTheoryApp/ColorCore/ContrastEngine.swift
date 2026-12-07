@@ -59,9 +59,9 @@ enum WCAGContrastCriterion: String, CaseIterable, Identifiable, Sendable {
         case .nonTextAA:
             "WCAG 1.4.11 for required UI and graphical cues"
         case .normalTextAAA:
-            "WCAG 1.4.6 enhanced for normal text"
+            "WCAG 1.4.6 (AAA) for normal text"
         case .largeTextAAA:
-            "WCAG 1.4.6 enhanced for large text"
+            "WCAG 1.4.6 (AAA) for large text"
         }
     }
 }

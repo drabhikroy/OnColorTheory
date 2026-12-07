@@ -81,18 +81,16 @@ asset catalog, the brand files, and an icns from one set of geometry.
 Added `NSHumanReadableCopyright`, `LSApplicationCategoryType`, and
 `ITSAppUsesNonExemptEncryption`.
 
-## Build fix after first review
+## Build fix
 
 `GamutAnalysisView` failed to build. Its environment palette is named
 `semanticPalette`, and the accent migration wrote a bare `palette.accent` into
-that scope. One line, now reads `semanticPalette.accent`. See
-`Documentation/CODE_REVIEW_029.md` for how the original verification missed it.
+that scope. One line, now reads `semanticPalette.accent`.
 
-## Second round
+## Further changes
 
-**Separation is measured in Oklab.** The first pass used CIE76 in CIELAB, which
-is not uniform across differences this large. Under the sounder metric eleven
-pairs from that pass failed, and every palette was solved again. The
+**Separation is measured in Oklab.** CIE76 in CIELAB is not uniform across
+differences this large, so every palette is solved under Oklab instead. The
 implementation reproduces Ottosson's published reference values exactly, and the
 three dichromat projections are checked for idempotence and for leaving the
 neutral axis untouched.

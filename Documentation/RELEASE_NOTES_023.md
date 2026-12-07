@@ -11,7 +11,7 @@
 - Consolidated workspace and focused-destination headers into one reusable rounded surface with the same border, accent marker, icon scale, title hierarchy, and adaptive behavior.
 - Applied the framed treatment to workspace pages, selected Explore experiments, all four lesson readers, Reference topics, Help topics, and Model Assist setup steps.
 - Added editable palette-preview fields for the heading, body text, cue heading, cue detail, and button label. The same copy appears in manual and model-proposed previews and persists with the Build workspace.
-- Added bounded field lengths, a Restore sample action, aligned labels, enlarged-text adaptation, and a complete accessibility value for the preview.
+- Added bounded field lengths, a Restore sample action, labels that line up, enlarged-text adaptation, and a complete accessibility value for the preview.
 - Rewrote the Start here Help topic as a current seven-step walkthrough covering every workspace, Inspector, Color Tray, Light and Dark design, optional Model Assist, custom preview copy, deterministic checks, and handoffs.
 - Updated Help and Model Assist actions so Light and Dark and Recommend open the exact Build stage.
 - Advanced the visible app and bundle version to **Version 0.23.0 (23)**.

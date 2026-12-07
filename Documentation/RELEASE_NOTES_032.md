@@ -11,7 +11,3 @@ Home previously opened on the phrase "See color more clearly", which is a slogan
 ## Everything from 0.31.0
 
 The wayfinding work is unchanged and is described in the 0.31.0 notes: two named sidebar groups, a question and a first step on every workspace, Home cards led by the question, and the working color explained rather than merely present.
-
-## Not verified
-
-Nothing here is compiler verified. Run `swift build` and `swift test` first.

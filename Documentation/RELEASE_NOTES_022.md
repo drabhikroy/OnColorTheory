@@ -23,4 +23,4 @@
 
 ## Remaining release gates
 
-Build 022 is not an accessibility certification or external release candidate. The toolbar now uses explicit shared-background opt-out and an independent native glass button, but Computer Use permission is unavailable in this environment, so the packaged toolbar still needs a final live visual check. Manual keyboard and VoiceOver completion, color-vision review, model-output comprehension and quality testing, privacy review, representative-user testing, Developer ID signing, and notarization remain open.
+Build 022 is not an accessibility certification or external release candidate. The toolbar now uses explicit shared-background opt-out and an independent native glass button, and the packaged toolbar still needs a final live visual check. Manual keyboard and VoiceOver completion, color-vision review, model-output comprehension and quality testing, privacy review, representative-user testing, Developer ID signing, and notarization remain open.

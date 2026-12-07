@@ -18,7 +18,6 @@ be recolored and rescaled without loss.
 import math
 import os
 import struct
-import zlib
 
 from PIL import Image, ImageDraw, ImageFilter
 

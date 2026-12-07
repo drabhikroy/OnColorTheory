@@ -40,7 +40,7 @@ Direct inspection confirmed:
 
 ## Security and recovery review
 
-- No arbitrary network-load entitlement is enabled.
+- No arbitrary network-load entitlement is granted.
 - External addresses require HTTPS; HTTP is limited to localhost and private-network destinations.
 - Model prompts and results remain size-bounded and schema-validated, and model output cannot supply scientific calculations.
 - Reset cleanup is limited to the standard local Ollama application and model locations.

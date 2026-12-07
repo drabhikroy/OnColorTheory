@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Building and testing only read the code.
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      # The shared writing standards plus this app's history-comment rule.
+      - name: Writing standards
+        run: python3 Scripts/standards/writing_gate.py
+
+      - name: Check property lists
+        run: plutil -lint Support/Info.plist Support/OnColorTheory.entitlements Support/container-migration.plist
+
+      - name: Tests
+        run: swift test
+
+      - name: Release build
+        run: swift build --configuration release
+
+      # Signs a bare bundle ad hoc with the sandbox entitlements, so a broken
+      # entitlements file or signing change fails here.
+      - name: Signing smoke test
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/On Color Theory.app"
+          mkdir -p "$app/Contents/MacOS"
+          cp "$(swift build --configuration release --show-bin-path)/OnColorTheoryApp" "$app/Contents/MacOS/OnColorTheoryApp"
+          cp Support/Info.plist "$app/Contents/Info.plist"
+          codesign --force --options runtime --entitlements Support/OnColorTheory.entitlements --sign - "$app"
+          codesign --verify --strict --verbose=2 "$app"
+          codesign --display --entitlements - "$app" 2>/dev/null | grep -q "com.apple.security.app-sandbox"

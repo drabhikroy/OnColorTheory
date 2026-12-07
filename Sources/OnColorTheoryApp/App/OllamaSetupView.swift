@@ -183,8 +183,8 @@ struct OllamaSetupView: View {
         ) {
             Toggle("Use optional Ollama suggestions", isOn: $controller.isEnabled)
                 .appFont(.headline)
-                .onChange(of: controller.isEnabled) { _, enabled in
-                    guard enabled else { return }
+                .onChange(of: controller.isEnabled) { _, isOn in
+                    guard isOn else { return }
                     Task { await controller.refresh() }
                 }
 

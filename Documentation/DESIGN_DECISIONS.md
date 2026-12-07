@@ -331,7 +331,7 @@ This ledger records consequential interface decisions and their basis. It distin
 
 ## D-031  -  Color serves defined roles while Learn and Inspector expose one task at a time
 
-**Task:** Respond to direct product feedback that the interface had become too colorful, dense, repetitive, and inconsistently aligned; add a way to inspect pixels inside or outside the app; and make light/dark and color-vision options easy to find.
+**Task:** Respond to direct product feedback that the interface had become too colorful, dense, repetitive, and inconsistently placed; add a way to inspect pixels inside or outside the app; and make light/dark and color-vision options easy to find.
 
 **Relevant framework domains:** Cognitive Friction; Attention and Perceptual Hierarchy; Information Architecture; Interaction and Affordances; Aesthetics and Visual Ergonomics; Chromatics; Accessibility and Inclusive Design; Adaptation and Platform Conventions; Evaluation and Evidence.
 
@@ -341,11 +341,11 @@ Learn replaces four simultaneous full-detail cards with four compact numbered se
 
 The Color Inspector adds a labeled system pixel sampler. A selection from this app, another app, or another display is converted to sRGB and becomes the shared working color without changing the active workspace. Hex, RGB, and Alpha use an explicit three-column grid: labels share one leading edge, definition buttons share a second, and values share a third. Column widths expand with the app's text scale. The Inspector and global toolbar both link to Settings, where the sections are visibly named Appearance and Color-vision accessibility.
 
-**Basis:** The product owner's screenshots supplied direct task evidence: competing card colors obscured hierarchy, four simultaneous lesson actions increased choice load, adaptive card actions did not form a stable line, and generic `LabeledContent` alignment did not express the requested coordinate columns. The adopted framework assigns color a supporting role, favors progressive depth, asks repeated parts to share geometry, and requires important settings to be findable. Native macOS controls remain the default: `NSColorSampler` provides the cross-application selection interaction, and `SettingsLink` opens the app's Settings scene.
+**Basis:** The product owner's screenshots supplied direct task evidence: competing card colors obscured hierarchy, four simultaneous lesson actions increased choice load, adaptive card actions did not form a stable line, and generic `LabeledContent` layout did not express the requested coordinate columns. The adopted framework assigns color a supporting role, favors progressive depth, asks repeated parts to share geometry, and requires important settings to be findable. Native macOS controls remain the default: `NSColorSampler` provides the cross-application selection interaction, and `SettingsLink` opens the app's Settings scene.
 
 **Alternatives considered:** Keeping section-specific colors but lowering opacity would preserve the same number of competing identities. Recoloring every scientific visual to the structural accent would erase data meaning. Four collapsible lesson cards would still present four action locations and introduce disclosure state. A custom magnifier would duplicate platform behavior and increase permission, focus, and multi-display risk. A menu-only Settings route would remain undiscoverable to someone who did not already know where to look.
 
-**Accessibility review:** Essential state continues to use text, symbols, borders, position, or numeric values rather than hue alone. The sampler button has a direct label and hint, uses the system's cancel behavior, and announces a successful sample. Screen sampling changes no workspace navigation. The Inspector alignment is rendered at 100% and 160% text sizes; the large-text label, definition, and value columns remain intact. Color-vision cue presets still alter interface roles only and remain explicitly described as neither simulations nor promises.
+**Accessibility review:** Essential state continues to use text, symbols, borders, position, or numeric values rather than hue alone. The sampler button has a direct label and hint, uses the system's cancel behavior, and announces a successful sample. Screen sampling changes no workspace navigation. The Inspector layout is rendered at 100% and 160% text sizes; the large-text label, definition, and value columns remain intact. Color-vision cue presets still alter interface roles only and remain explicitly described as neither simulations nor promises.
 
 **Validation:** Deterministic tests cover NSColor-to-sRGB normalization, alpha preservation, and updating the working color without changing workspaces. Dedicated Inspector snapshots cover light, dark, and 160% text. The full matrix continues to render every primary workspace, focused lesson/check/reference states, light, dark, enlarged text, combined system-accessibility preferences, and all six cue palettes. Seventy-one automated tests pass.
 
@@ -385,7 +385,7 @@ Before model generation, Build can reveal the exact destination, purpose, curren
 
 Advance `WorkspaceSession` to schema 2 with an explicit schema-1 migration. If stored data is unreadable, contains an invalid working color, or declares a future schema, keep the original bytes as a recovery copy, replace the active value with a valid fresh session, and explain the fallback on Home. This avoids a repeat-failure loop without pretending the damaged state was restored.
 
-**Basis:** The product owner requested a larger, non-incremental pass after observing appearance refresh, alignment, density, window, sampler, light/dark palette, and Ollama-onboarding problems across earlier builds. Apple window autosave is proportionate for local macOS geometry continuity. Preflight data disclosure supports an informed local/external choice, while cancellation and stale-operation guards keep slow provider work under the person's control. Versioned migration and recoverable fallback make the existing persistence promise testable rather than assuming all older or damaged data will decode forever.
+**Basis:** The product owner requested a larger, non-incremental pass after observing appearance refresh, layout, density, window, sampler, light/dark palette, and Ollama-onboarding problems across earlier builds. Apple window autosave is proportionate for local macOS geometry continuity. Preflight data disclosure supports an informed local/external choice, while cancellation and stale-operation guards keep slow provider work under the person's control. Versioned migration and recoverable fallback make the existing persistence promise testable rather than assuming all older or damaged data will decode forever.
 
 **Alternatives considered:** A custom geometry store would duplicate AppKit behavior and require more display-coordinate policy. Automatically sending the request when Recommend opens would weaken consent and task control. Logging full prompts for diagnostics would expand sensitive local retention and was rejected. Attempting best-effort field salvage from arbitrary corrupt JSON could produce silent semantic errors; preserving the raw recovery copy and starting from validated state is safer. Deleting future-schema data outright would make downgrade recovery impossible.
 
@@ -415,7 +415,7 @@ Organize Help by six user tasks: starting, inspecting screen colors, designing L
 
 **Validation:** Eighty-five tests across twenty-one suites pass. Help search has deterministic task-language coverage. The visual matrix renders the revised Explore library in light, dark, enlarged text, cue-palette, and combined accessibility states, plus Help start, Light & Dark, Ollama, and enlarged-text troubleshooting screens. Debug and release bundles pass strict ad-hoc signature verification.
 
-**Limitation:** The automated harness renders the views but not the containing native macOS toolbar. Computer Use permission was unavailable, so a live visual check must still confirm the exact standalone gap before Ollama and the grouped ordering of Color Tray, Inspector, Display, and Help. Search quality, terminology, focus entry and restoration, complete keyboard and VoiceOver operation, and representative-user help comprehension remain manual release gates.
+**Limitation:** The automated harness renders the views but not the containing native macOS toolbar. A live visual check must still confirm the exact standalone gap before Ollama and the grouped ordering of Color Tray, Inspector, Display, and Help. Search quality, terminology, focus entry and restoration, complete keyboard and VoiceOver operation, and representative-user help comprehension remain manual release gates.
 
 ## D-035: Standardized identity icons and accessible model explanations
 
@@ -461,7 +461,7 @@ After a model returns a valid four-role proposal and accessible rationale, show 
 
 **Validation:** Eighty-seven tests across twenty-one suites pass. The visual composition matrix now includes a completed recommendation with the proposed four-role preview. Direct image inspection covers the larger Learn, Convert, Build, and Check header identities. Debug and release bundles pass strict ad-hoc signature verification.
 
-**Limitation:** Automated view rendering does not include the containing native toolbar. Computer Use permission is unavailable in this environment, so the independent capsule needs one final live check in the packaged macOS app. Representative-user evaluation must still test whether the example helps people judge light, dark, and dual-appearance palettes and whether model explanations remain understandable across supported model sizes.
+**Limitation:** Automated view rendering does not include the containing native toolbar. The independent capsule needs one final live check in the packaged macOS app. Representative-user evaluation must still test whether the example helps people judge light, dark, and dual-appearance palettes and whether model explanations remain understandable across supported model sizes.
 
 ## D-037: Single-instance routing, framed destinations, and editable preview copy
 
@@ -473,7 +473,7 @@ After a model returns a valid four-role proposal and accessible rationale, show 
 
 Use one generic `DestinationHeader` for primary workspace pages and focused destinations. The component owns the rounded surface, border, top accent, text hierarchy, and responsive orientation. At ordinary text size the identity remains to the left of the copy. At enlarged text size it stacks above the copy. Focused experiments, lesson readers, Reference topics, Help topics, and Model Assist steps now use this same structure.
 
-Represent preview copy as five named values: heading, body text, cue heading, cue detail, and button label. Place an aligned editor directly above both the manual palette preview and the completed model-recommendation preview. Bound each field, provide a Restore sample action, preserve nondefault copy in the typed workspace session, and include every text role in the preview's accessibility value. The text remains user-authored or app-authored content and is not added to the model request.
+Represent preview copy as five named values: heading, body text, cue heading, cue detail, and button label. Place a matching editor directly above both the manual palette preview and the completed model-recommendation preview. Bound each field, provide a Restore sample action, preserve nondefault copy in the typed workspace session, and include every text role in the preview's accessibility value. The text remains user-authored or app-authored content and is not added to the model request.
 
 Update Start here into a seven-step walkthrough of the current product. Route its Light and Dark and recommendation actions to their exact Build stages. Update the final Model Assist step to explain custom preview copy before the independent checks and application action.
 
@@ -671,3 +671,14 @@ Merging Learn into Explore would also collapse two different instructional modes
 **Basis:** A color that travels between workspaces is the app's spine, and nothing on screen said so, which leaves a reader to infer the model from behavior. Naming it costs one sentence. Giving it a persistent bar of its own would cost vertical space on all seven screens to restate something true but static, which is the kind of permanent furniture the previous release spent its effort removing.
 
 **Limitation:** A hint is only read on hover, and the Home sentence is only read on Home. Someone who enters through a lesson may still not learn that the color travels.
+
+## D-042  -  The writing rules are shared with the other apps
+
+**Task:** Keep the house writing rules identical across every app instead of letting each app's copy drift.
+
+**Decision:** The dash, contraction, blocked word, "drawn" and American spelling rules now come from `house-standards/`, a synced copy of one shared package, with this app's settings in `standards.config.json`. The British spelling list from D-041 is part of the shared list, so every app now catches what this one did. `writing_gate.py` runs the shared rules and keeps one rule of its own, the check for comments that narrate history or a version.
+
+**Basis:** The same rules lived in five separate implementations across the apps, and their word lists had already drifted apart. One list read by one pair of runners cannot drift.
+
+**Limitation:** A rule change now has to be made in the house-standards repository and synced, which is one more step than editing this file.
+

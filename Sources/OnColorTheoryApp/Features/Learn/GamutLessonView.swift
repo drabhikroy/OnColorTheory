@@ -66,7 +66,7 @@ private enum GamutLessonPart: Int, CaseIterable, Identifiable {
         case .sourceSpace:
             "RGB numbers only have colorimetric meaning when their RGB color space is known."
         case .destinationBoundary:
-            "Gamut membership is a relationship between a color and a stated destination, not a property of an unlabelled number triple."
+            "Gamut membership is a relationship between a color and a stated destination, not a property of an unlabeled number triple."
         case .mappingChoice:
             "Boundary detection is a calculation; selecting a mapping method is a separate reproduction decision."
         }

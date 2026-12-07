@@ -34,9 +34,12 @@ with its equation and sources.
 ## Style
 
 `Scripts/standards/writing_gate.py` runs over source, documentation,
-and scripts, and rejects em dashes, en dashes, contractions, banned
-lexicon, historical or version-referencing comments, and non-American
-spelling outside a real API name or a cited title.
+and scripts, and rejects em dashes, en dashes, contractions, blocked
+words, historical or version-referencing comments, and non-American
+spelling outside a real API name or a cited title. All but the history
+rule come from `house-standards/`, the copy every app carries, so change
+them in the house-standards repository; this app's settings are in
+`standards.config.json`.
 `Scripts/standards/doc_coverage.py` requires a `///` doc comment on
 every top-level type.
 

@@ -7,7 +7,7 @@
 ## What changed
 
 - Replaced competing per-view color-scheme overrides with one application-level macOS appearance setting. Switching from a forced appearance to Follow Mac now updates the content and native window chrome together without requiring the app to move to the background.
-- Consolidated numeric metadata into one reusable three-column label, help, and value grid. Inspector Values, Measures, and Context now align consistently, and the same row component fixes matching coordinate displays elsewhere in the app.
+- Consolidated numeric metadata into one reusable three-column label, help, and value grid. Inspector Values, Measures, and Context now line up consistently, and the same row component fixes matching coordinate displays elsewhere in the app.
 - Added a fifth Palette Studio stage, Light & Dark, for maintaining a distinct palette for each appearance rather than treating dark mode as a color inversion.
 - Added light and dark starter sets, editable role values, paired previews, three deterministic relationship checks per appearance, and one-click transfer between either appearance and the main Design stage.
 - Added adaptive CSS export using `prefers-color-scheme: dark` and embedded focused links for adaptive theme exploration, pair testing, and contrast education.

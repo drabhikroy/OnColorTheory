@@ -373,7 +373,7 @@ final class OllamaController: ObservableObject {
 
     @Published var isEnabled: Bool {
         didSet {
-            defaults.set(isEnabled, forKey: Keys.enabled)
+            defaults.set(isEnabled, forKey: Keys.isOn)
             if !isEnabled {
                 refreshOperationID = nil
                 pullOperationID = nil
@@ -416,7 +416,7 @@ final class OllamaController: ObservableObject {
     init(defaults: UserDefaults = .standard, client: any OllamaRequesting = OllamaAPIClient()) {
         self.defaults = defaults
         self.client = client
-        self.isEnabled = defaults.bool(forKey: Keys.enabled)
+        self.isEnabled = defaults.bool(forKey: Keys.isOn)
         self.connectionMode = defaults.string(forKey: Keys.mode)
             .flatMap(OllamaConnectionMode.init(rawValue:)) ?? .guidedLocal
         self.externalAddress = defaults.string(forKey: Keys.externalAddress) ?? "http://127.0.0.1:11434"
@@ -617,7 +617,7 @@ final class OllamaController: ObservableObject {
     /// decides whether a prompt can travel unencrypted. It matches literal
     /// addresses and the reserved mDNS suffix, and it never matches on a
     /// prefix or a substring of a name, because a registrable name can be
-    /// crafted to carry any prefix an attacker likes.
+    /// built to carry any prefix an attacker likes.
     static func isLocalNetworkHost(_ host: String) -> Bool {
         // A bracketed IPv6 literal arrives with or without its brackets
         // depending on how the address was written, and a zone index is not
@@ -701,7 +701,7 @@ final class OllamaController: ObservableObject {
     }
 
     private enum Keys {
-        static let enabled = "app.ollama.enabled"
+        static let isOn = "app.ollama.enabled"
         static let mode = "app.ollama.mode"
         static let externalAddress = "app.ollama.externalAddress"
         static let selectedModel = "app.ollama.selectedModel"

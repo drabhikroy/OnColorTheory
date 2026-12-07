@@ -31,6 +31,7 @@ fi
 mkdir -p "$staged_app/Contents/MacOS" "$staged_app/Contents/Resources"
 cp "$binary_directory/OnColorTheoryApp" "$staged_app/Contents/MacOS/OnColorTheoryApp"
 cp "$project_directory/Support/Info.plist" "$staged_app/Contents/Info.plist"
+cp "$project_directory/Support/container-migration.plist" "$staged_app/Contents/Resources/container-migration.plist"
 cp -R "$project_directory/Sources/OnColorTheoryApp/Resources/Fonts" "$staged_app/Contents/Resources/Fonts"
 cp -R "$project_directory/Sources/OnColorTheoryApp/Resources/Licenses" "$staged_app/Contents/Resources/Licenses"
 
@@ -66,17 +67,26 @@ developer_id="$(security find-identity -v -p codesigning 2>/dev/null \
 # that kind of metadata. Nothing here in /private/tmp is synced, so the
 # signature never has to race it.
 #
+# The App Sandbox entitlements come from Support/OnColorTheory.entitlements.
+# The app needs outgoing connections to reach Ollama, and two file exceptions
+# so Help can find and remove Ollama's app and models outside the container.
+# container-migration.plist moves the Color Tray and settings into the
+# container on the first sandboxed launch.
+#
 # No --deep: the bundle has no nested executable code (no helper apps, no
 # embedded frameworks), so one top-level signature is correct and complete.
 # --deep would apply the same entitlements to every nested item and hide
 # individual failures, neither of which this bundle has any use for.
+entitlements="$project_directory/Support/OnColorTheory.entitlements"
+plutil -lint "$entitlements" >/dev/null
+
 if [[ -n "$developer_id" ]]; then
     print "Signing identity: $developer_id"
-    codesign --force --options runtime --timestamp --sign "$developer_id" "$staged_app"
+    codesign --force --options runtime --timestamp --entitlements "$entitlements" --sign "$developer_id" "$staged_app"
 else
     print "No Developer ID Application certificate found; signing ad-hoc."
     print "This build is for local testing only. Do not distribute it."
-    codesign --force --sign - --timestamp=none "$staged_app"
+    codesign --force --entitlements "$entitlements" --sign - --timestamp=none "$staged_app"
 fi
 codesign --verify --strict "$staged_app"
 

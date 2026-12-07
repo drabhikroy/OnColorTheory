@@ -295,7 +295,7 @@ private struct ContrastAnalysisView: View {
     }
 
     private var verdictTitle: String {
-        if evaluation.ratio >= 7 { return "Enhanced contrast" }
+        if evaluation.ratio >= 7 { return "AAA contrast" }
         if evaluation.ratio >= 4.5 { return "Suitable for normal text" }
         if evaluation.ratio >= 3 { return "Minimum for large text or required cues" }
         return "Not enough contrast for these WCAG relationships"
@@ -303,10 +303,10 @@ private struct ContrastAnalysisView: View {
 
     private var verdictDetail: String {
         if evaluation.ratio >= 7 {
-            return "Meets the enhanced WCAG threshold for normal text."
+            return "Meets the AAA WCAG threshold for normal text."
         }
         if evaluation.ratio >= 4.5 {
-            return "Meets the minimum for normal text and the enhanced threshold for large text."
+            return "Meets the minimum for normal text and the AAA threshold for large text."
         }
         if evaluation.ratio >= 3 {
             return "Meets the minimum for large text and required non-text cues, but not for normal text."
@@ -978,14 +978,14 @@ private struct ContrastThresholdScale: View {
             }
             .frame(height: 50)
 
-            Text("3:1 large text or required UI cue · 4.5:1 normal text · 7:1 enhanced text")
+            Text("3:1 large text or required UI cue · 4.5:1 normal text · 7:1 AAA text")
                 .appFont(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("WCAG threshold scale")
-        .accessibilityValue("Current contrast \(Format.decimal(ratio, places: 2)) to 1. Thresholds are 3 to 1 for large text and required user interface cues, 4.5 to 1 for normal text, and 7 to 1 for enhanced normal text.")
+        .accessibilityValue("Current contrast \(Format.decimal(ratio, places: 2)) to 1. Thresholds are 3 to 1 for large text and required user interface cues, 4.5 to 1 for normal text, and 7 to 1 for normal text at the AAA level.")
     }
 
     private func position(for value: Double) -> Double {

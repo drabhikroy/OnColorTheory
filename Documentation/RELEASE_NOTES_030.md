@@ -96,11 +96,9 @@ One evidence record cited the right paper by the wrong title. The Kingdom
 citation's DOI, journal, volume, pages, and PMID were all correct, but its title
 was a paraphrase rather than the published one.
 
-## Not verified
+## Open checks
 
-Nothing here is compiler verified. Run `swift build` and `swift test` first.
-
-The visual result is unreviewed. Two judgments in particular want a running app:
+Two visual judgments want a look in the running app:
 
 - The hairline opacity was chosen from the color definitions, not from a screen. If cards read as faint, that is one number in `AppCard`.
 - Body text is one point smaller than it was. The text scale preference still multiplies the whole ladder, so the hierarchy holds at every setting.

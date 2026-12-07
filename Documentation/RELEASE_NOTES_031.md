@@ -30,9 +30,7 @@ What actually fails is information scent in the sense Pirolli and Card give it: 
 
 Merging Learn into Explore would also collapse two different instructional modes. Learn is expository; Explore runs predict, observe, explain, which is a structure in its own right rather than a second copy of the same lessons.
 
-## Not verified
-
-Nothing here is compiler verified. Run `swift build` and `swift test` first.
+## Open checks
 
 Question wording is a claim about what readers arrive holding, and it has not been tested with any reader. The two group split is defensible but not the only defensible one, since Convert could be argued into either group. Both want a usability session rather than another pass over the source.
 

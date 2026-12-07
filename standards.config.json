@@ -1,0 +1,51 @@
+{
+  "extensions": [
+    ".md",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".tsx",
+    ".css",
+    ".html",
+    ".sh",
+    ".command",
+    ".py",
+    ".R",
+    ".r",
+    ".Rmd",
+    ".qmd",
+    ".swift",
+    ".yml",
+    ".yaml",
+    ".plist",
+    ".entitlements",
+    ".txt",
+    ".svg",
+    ".toml",
+    ".rs",
+    ".xml",
+    ".cff"
+  ],
+  "exclude": [
+    "LICENSE*",
+    "*/LICENSE*",
+    "*package-lock.json",
+    "*.min.js",
+    "THIRD_PARTY_NOTICES.md",
+    "*OFL.txt",
+    "*SwiftMath-LICENSE.txt",
+    "Build/*",
+    "DerivedData/*"
+  ],
+  "quoted_phrases": [
+    "CIEDE2000 colour-difference formula",
+    "The CIE 2016 Colour Appearance Model for Colour Management Systems"
+  ],
+  "allowed_terms": [
+    "Contrast (Enhanced)",
+    "Contrast (Minimum and Enhanced)",
+    "G14 technique"
+  ]
+}
