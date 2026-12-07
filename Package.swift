@@ -14,7 +14,7 @@ let package = Package(
         // Pinned to one minor line. "from:" would let a later resolve pull any
         // 1.x, so a single compromised or broken release upstream would land in
         // a build without anyone choosing it.
-        .package(url: "https://github.com/mgriebling/SwiftMath.git", .upToNextMinor(from: "1.7.3"))
+        .package(url: "https://github.com/mgriebling/SwiftMath.git", .upToNextMinor(from: "1.8.0"))
     ],
     targets: [
         .executableTarget(
